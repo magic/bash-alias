@@ -28,11 +28,11 @@ const expectedCommands = {
   gl: 'git -c color.ui=always log',
   gp: 'git push',
   gps: 'git push --set-upstream',
+  gpt: 'git push && git push --tags',
   gr: 'git remote -v',
   gra: 'git remote add',
   grr: 'git remote remove',
   gs: 'git -c color.status=always status',
-  gt: 'git tag',
 
   // git shortcuts
   gcbump: "git commit -m 'version: bump' ./package.json ./package-lock.json",
