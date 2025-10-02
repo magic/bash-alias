@@ -17,7 +17,7 @@ let [cmd, ...argv] = commands[cmdName].split(' ')
 let [_1, _2, ...pArgv] = process.argv
 
 if (cmdName === 'gc') {
-  if (!pargV[0]) {
+  if (!pArgV[0]) {
     console.log(`${cmdName} needs at least one argument.`)
     process.exit(1)
   }
