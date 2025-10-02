@@ -39,11 +39,11 @@ strings in [] are expected or optional cli arguments
 `gl   -> git -c color.ui=always log`
 `gp   -> git push`
 `gps  -> git push --set-upstream [REMOTE] [BRANCH]`
+`gpt  -> git push && git push --tags`
 `gr   -> git remote -v`
 `gra  -> git remote add [NAME] [URL]`
 `grr  -> git remote remove [NAME]`
 `gs   -> git -c color.status=always status`
-`gt   -> git tag -a [VERSION] -m [VERSION]`
 
 #### #aliases- node
 
