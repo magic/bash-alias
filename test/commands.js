@@ -3,7 +3,7 @@ import path from 'path'
 
 import { is, log } from '@magic/test'
 
-import * as commands from '../src/commands.mjs'
+import * as commands from '../src/commands.js'
 
 const cmdEntries = Object.entries(commands)
 

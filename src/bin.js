@@ -3,9 +3,8 @@
 
 import path from 'path'
 
-import * as commands from './commands.mjs'
-
-import { errorOnMissingCommand, runChildProcess } from './lib/index.mjs'
+import * as commands from './commands.js'
+import { errorOnMissingCommand, runChildProcess } from './lib/index.js'
 
 const cmdName = path.basename(process.argv[1])
 if (!commands[cmdName]) {

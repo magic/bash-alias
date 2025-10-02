@@ -1,6 +1,5 @@
-import { is } from '@magic/test'
 import child_process from 'child_process'
-import { runChildProcess, options } from '../src/lib/runChildProcess.mjs'
+import { runChildProcess, options } from '../src/lib/runChildProcess.js'
 
 export default [
   {

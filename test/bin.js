@@ -1,5 +1,4 @@
-import { is } from '@magic/test'
-import * as commands from '../src/commands.mjs'
+import * as commands from '../src/commands.js'
 
 /**
  * bin.mjs logic test suite
