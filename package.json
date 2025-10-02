@@ -87,8 +87,8 @@
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
     "@magic/core": "0.0.156",
-    "@magic/format": "0.0.61",
-    "@magic/test": "0.2.19"
+    "@magic/format": "0.0.68",
+    "@magic/test": "0.2.20"
   },
   "files": [
     "src"
