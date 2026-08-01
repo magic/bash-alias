@@ -63,11 +63,14 @@
     "format": "f -w --exclude docs",
     "format:check": "f",
     "calls": "calls",
-    "build": "NODE_ENV=production magic build",
+    "build": "tsc && npm run format",
+    "build:docs": "NODE_ENV=production magic build",
     "prod": "NODE_ENV=production magic build serve",
     "clean": "magic clean",
     "serve": "magic serve",
-    "dev": "magic dev"
+    "dev": "magic dev",
+    "check": "npm run tsc",
+    "tsc": "tsc --noEmit"
   },
   "engine": {
     "node": ">=14.15.4"
@@ -86,9 +89,10 @@
     "@magic-modules/no-spy": "0.0.9",
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
-    "@magic/core": "0.0.156",
-    "@magic/format": "0.0.68",
-    "@magic/test": "0.2.20"
+    "@magic/core": "0.0.160",
+    "@magic/format": "0.0.75",
+    "@magic/test": "0.3.27",
+    "@types/node": "26.1.2"
   },
   "files": [
     "src"
@@ -104,5 +108,9 @@
       "name": "jascha ehrenreich",
       "github": "jaeh"
     }
-  ]
+  ],
+  "allowScripts": {
+    "@swc/core@1.15.46": true,
+    "canvas@3.2.3": true
+  }
 }
