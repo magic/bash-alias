@@ -159,6 +159,11 @@ update dependencies
 - update changelog
 - update devDependencies
 
-##### 0.0.14 - unreleased
+##### 0.0.14
 
-...
+- shell mode: escapeShellArg for safe argument quoting
+- JSDoc type annotations, tsconfig for declaration emit
+- integration test harness (runBin helper, @magic/test)
+- rewrite argument parsing (argv[2] for command, argv.slice(3) for args)
+- remove gt command
+- bump @magic/* deps, add build/check scripts, allowScripts
