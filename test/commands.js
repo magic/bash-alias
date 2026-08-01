@@ -40,7 +40,7 @@ const expectedCommands = {
   gcdevdeps: "git commit -m 'devdeps: update' ./package.json ./package-lock.json",
   gcdist: "git commit -m 'dist: update' dist",
   gcdocs: "git add ./docs && git commit -m 'docs: update'",
-  gclog: "git commit -m 'readme: update changelog' ./README.md",
+  gclog: "sh -c 'git add ./README.md && [ -f CHANGELOG.md ] && git add CHANGELOG.md && git commit -m \"readme: update changelog\" ./README.md CHANGELOG.md'",
   gcread: "git commit -m 'readme: update' ./README.md",
 
   // node
