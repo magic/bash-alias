@@ -11,6 +11,20 @@ const pkgContent = fs.readFileSync(path.join(process.cwd(), 'package.json'), 'ut
 const pkg = JSON.parse(pkgContent)
 const bin = pkg.bin
 
+/**
+ * @param {string[]} keys
+ * @param {Record<string, string>} binMap
+ * @returns {string[]}
+ */
+const findMissingBinEntries = (keys, binMap) =>
+  keys.filter(a => {
+    if (!binMap[a]) {
+      log.error('E_MISSING_BIN', `package.json bin entry is missing ${a}`)
+      return true
+    }
+    return false
+  })
+
 const expectedCommands = {
   // ls
   ll: 'ls -alF --color',
@@ -102,13 +116,24 @@ export default [
   },
 
   {
-    fn: expectedCmdKeys.filter(a => {
-      if (!bin[a]) {
-        log.error('E_MISSING_BIN', `package.json bin entry is missing ${a}`)
-        return true
-      }
-      return false
-    }),
+    fn: findMissingBinEntries(expectedCmdKeys, bin),
     expect: is.len.eq(0),
+    info: 'no missing bin entries',
+  },
+
+  {
+    info: 'logs error for missing bin entry',
+    fn: () => {
+      let logged = []
+      const fakeBin = { ...bin }
+      delete fakeBin['fakecmd']
+      const origError = log.error
+      log.error = (...args) => logged.push(args)
+      const fakeKeys = [...expectedCmdKeys, 'fakecmd']
+      const missing = findMissingBinEntries(fakeKeys, fakeBin)
+      log.error = origError
+      return { missingLen: missing.length, loggedLen: logged.length }
+    },
+    expect: { missingLen: 1, loggedLen: 1 },
   },
 ]

@@ -14,9 +14,7 @@ export default [
         exited = true
       }
 
-      try {
-        errorOnMissingCommand({ name: 'fake', commands })
-      } catch (e) {}
+      errorOnMissingCommand({ name: 'fake', commands })
 
       console.log = origLog
       process.exit = origExit

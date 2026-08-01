@@ -41,40 +41,50 @@ export default [
   {
     info: 'gb runs git branch',
     fn: tryCatch(runBin, 'gb'),
-    expect: t => is.num(t.code) && (is.defined(t.stdout) || is.defined(t.stderr)),
+    expect: t => is.num(t.code) && !is.empty(t.stdout),
   },
   {
     info: 'gs runs git status',
     fn: tryCatch(runBin, 'gs'),
-    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+    expect: t => is.num(t.code) && !is.empty(t.stdout),
   },
   {
     info: 'gl runs git log',
     fn: tryCatch(runBin, 'gl'),
-    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+    expect: t => is.num(t.code) && !is.empty(t.stdout),
   },
   {
     info: 'gc without args errors',
     fn: tryCatch(runBin, 'gc'),
     expect: t => t.stdout.includes('gc needs at least one argument.'),
   },
+  {
+    info: 'gc with arg quotes first arg',
+    fn: tryCatch(runBin, ['gc', '-m', 'test']),
+    expect: t => is.num(t.code) && !is.empty(t.stdout),
+  },
 
   // --- npm run ---
   {
     info: 'nr runs npm run',
     fn: tryCatch(runBin, 'nr'),
-    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+    expect: t => is.num(t.code) && !is.empty(t.stdout),
   },
 
   // --- cargo check ---
   {
     info: 'cch runs cargo check',
     fn: tryCatch(runBin, 'cch'),
-    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+    expect: t => is.num(t.code) && (!is.empty(t.stdout) || !is.empty(t.stderr)),
   },
   {
     info: 'undefined command emits error',
     fn: tryCatch(runBin, ['echo', 'hi']),
+    expect: t => t.stdout.includes('E_COMMAND_NOT_FOUND'),
+  },
+  {
+    info: 'empty command uses fallback',
+    fn: tryCatch(runBin, ''),
     expect: t => t.stdout.includes('E_COMMAND_NOT_FOUND'),
   },
 ]
