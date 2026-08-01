@@ -1,6 +1,8 @@
 #!/usr/bin/env sh
 ':' //; exec "$(command -v node)" "--no-warnings" "$0" "$@"
 
+import path from 'node:path'
+
 import * as commands from './commands.js'
 import { errorOnMissingCommand, runChildProcess } from './lib/index.js'
 
@@ -8,25 +10,21 @@ import { errorOnMissingCommand, runChildProcess } from './lib/index.js'
 const cmds = commands
 
 /** @type {string} */
-const userArg = process.argv[2]
+const scriptName = path.basename(process.argv[1] || '')
 
 /** @type {string} */
 let cmdName
 /** @type {string[]} */
 let pArgv
 
-if (userArg && userArg in cmds) {
-  // First arg is a known command name
-  cmdName = userArg
-  pArgv = process.argv.slice(3)
-} else if (userArg) {
-  // First arg is not a known command — treat as args to default 'gl'
-  cmdName = 'gl'
+if (scriptName in cmds) {
+  // Invoked via shebang wrapper: gl, gs, etc.
+  cmdName = scriptName
   pArgv = process.argv.slice(2)
 } else {
-  // No args — default to 'gl' (git log)
-  cmdName = 'gl'
-  pArgv = []
+  // Invoked via node directly: node src/bin.js gs [args]
+  cmdName = process.argv[2] || ''
+  pArgv = process.argv.slice(3)
 }
 
 const commandExists = cmdName && cmdName in cmds
