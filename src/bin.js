@@ -1,8 +1,6 @@
 #!/usr/bin/env sh
 ':' //; exec "$(command -v node)" "--no-warnings" "$0" "$@"
 
-import path from 'node:path'
-
 import * as commands from './commands.js'
 import { errorOnMissingCommand, runChildProcess } from './lib/index.js'
 
@@ -10,7 +8,26 @@ import { errorOnMissingCommand, runChildProcess } from './lib/index.js'
 const cmds = commands
 
 /** @type {string} */
-const cmdName = path.basename(process.argv[2] || '')
+const userArg = process.argv[2]
+
+/** @type {string} */
+let cmdName
+/** @type {string[]} */
+let pArgv
+
+if (userArg && userArg in cmds) {
+  // First arg is a known command name
+  cmdName = userArg
+  pArgv = process.argv.slice(3)
+} else if (userArg) {
+  // First arg is not a known command — treat as args to default 'gl'
+  cmdName = 'gl'
+  pArgv = process.argv.slice(2)
+} else {
+  // No args — default to 'gl' (git log)
+  cmdName = 'gl'
+  pArgv = []
+}
 
 const commandExists = cmdName && cmdName in cmds
 if (!commandExists) {
@@ -19,9 +36,6 @@ if (!commandExists) {
 
 /** @type {string[]} */
 let [cmd, ...argv] = cmds[cmdName].split(' ')
-
-/** @type {string[]} */
-let pArgv = process.argv.slice(3)
 
 if (cmdName === 'gc') {
   if (!pArgv[0]) {
