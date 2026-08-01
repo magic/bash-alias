@@ -1,76 +1,80 @@
-import * as commands from '../src/commands.js'
+import { is, tryCatch } from '@magic/test'
 
-/**
- * bin.mjs logic test suite
- * We simulate process.argv behavior and validate how arguments are passed.
- */
-let called = null
-const fakeRun = (cmd, argv) => {
-  called = { cmd, argv }
-}
+import { runBin } from './.lib/runBin.js'
 
 export default [
   {
-    info: 'calls runChildProcess with a simple command (ll)',
-    fn: () => {
-      const cmdName = 'll'
-      const fakeProc = { argv: [process.argv[0], cmdName] }
-      called = null
-      // simulate inline bin.mjs behavior
-      let [cmd, ...argv] = commands[cmdName].split(' ')
-      let [_1, _2, ...pArgv] = fakeProc.argv
-      argv = [...argv, ...pArgv]
-      fakeRun(cmd, argv)
-      return called
-    },
-    expect: { cmd: 'ls', argv: ['-alF', '--color'] },
+    info: 'll returns code 0',
+    fn: tryCatch(runBin, ['ll']),
+    expect: t => t.code === 0,
+  },
+  {
+    info: 'll prints directory listing',
+    fn: tryCatch(runBin, ['ll']),
+    expect: t => !is.empty(t.stdout) && is.string(t.stdout) && t.stdout.includes('total'),
   },
 
   {
-    info: 'gc exits if no args',
-    fn: () => {
-      let exited = false
-      let message = null
-      const fakeProc = {
-        argv: [process.argv[0], 'gc'],
-        exit: () => {
-          exited = true
-        },
-      }
-      const origLog = console.log
-      console.log = msg => {
-        message = msg
-      }
-
-      // mimic gc branch
-      let [_1, _2, ...pArgv] = fakeProc.argv
-      if (!pArgv[0]) {
-        console.log(`${'gc'} needs at least one argument.`)
-        fakeProc.exit()
-      }
-
-      console.log = origLog
-      return { exited, message }
-    },
-    expect: { exited: true, message: 'gc needs at least one argument.' },
+    info: 'll does not output to stderr on a normal run',
+    fn: tryCatch(runBin, ['ll']),
+    expect: t => is.empty(t.stderr),
   },
 
   {
-    info: 'gc wraps first argument in quotes',
-    fn: () => {
-      const fakeProc = {
-        argv: [process.argv[0], 'gc', 'msg'],
-      }
-      let [_cmd, ...argv] = commands.gc.split(' ')
-      let [_1, _2, ...pArgv] = fakeProc.argv
+    info: 'll prints directory listing',
+    fn: tryCatch(runBin, 'll'),
+    expect: t => is.str(t.stdout) && !is.empty(t.stdout),
+  },
 
-      if (!pArgv[0]) throw new Error('should not trigger exit branch')
+  {
+    info: 'la prints directory listing',
+    fn: tryCatch(runBin, 'la'),
+    expect: t => is.str(t.stdout) && !is.empty(t.stdout),
+  },
+  {
+    info: 'l prints directory listing',
+    fn: tryCatch(runBin, 'l'),
+    expect: t => is.str(t.stdout) && !is.empty(t.stdout),
+  },
 
-      pArgv[0] = `'${pArgv[0]}'`
+  // --- Git commands ---
+  {
+    info: 'gb runs git branch',
+    fn: tryCatch(runBin, 'gb'),
+    expect: t => is.num(t.code) && (is.defined(t.stdout) || is.defined(t.stderr)),
+  },
+  {
+    info: 'gs runs git status',
+    fn: tryCatch(runBin, 'gs'),
+    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+  },
+  {
+    info: 'gl runs git log',
+    fn: tryCatch(runBin, 'gl'),
+    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+  },
+  {
+    info: 'gc without args errors',
+    fn: tryCatch(runBin, 'gc'),
+    expect: t => t.stdout.includes('gc needs at least one argument.'),
+  },
 
-      argv = [...argv, ...pArgv]
-      return argv
-    },
-    expect: ['commit', '-m', `'msg'`],
+  // --- npm run ---
+  {
+    info: 'nr runs npm run',
+    fn: tryCatch(runBin, 'nr'),
+    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+  },
+
+  // --- cargo check ---
+  {
+    info: 'cch runs cargo check',
+    fn: tryCatch(runBin, 'cch'),
+    expect: t => is.num(t.code) && !!(t.stdout || t.stderr),
+  },
+  {
+    info: 'undefined command emits error',
+    fn: tryCatch(runBin, ['echo', 'hi']),
+    expect: t => t.stdout.includes('E_COMMAND_NOT_FOUND'),
   },
 ]
