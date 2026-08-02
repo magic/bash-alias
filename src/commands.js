@@ -26,7 +26,7 @@ export const gcdeps = "git commit -m 'deps: update' ./package.json ./package-loc
 export const gcdevdeps = "git commit -m 'devdeps: update' ./package.json ./package-lock.json"
 export const gcdocs = "git add ./docs && git commit -m 'docs: update'"
 export const gclog =
-  'sh -c \'git add ./README.md && [ -f CHANGELOG.md ] && git add CHANGELOG.md && git commit -m "readme: update changelog" ./README.md CHANGELOG.md\''
+  'sh -c \'git add ./README.md && { [ -f CHANGELOG.md ] && git add CHANGELOG.md || true; } && git commit -m "readme: update changelog" ./README.md $([ -f CHANGELOG.md ] && echo CHANGELOG.md)\''
 export const gcread = "git commit -m 'readme: update' ./README.md"
 export const gcdist = "git commit -m 'dist: update' dist"
 

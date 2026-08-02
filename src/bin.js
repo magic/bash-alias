@@ -4,7 +4,7 @@
 import path from 'node:path'
 
 import * as commands from './commands.js'
-import { errorOnMissingCommand, runChildProcess } from './lib/index.js'
+import { errorOnMissingCommand, runChildProcess, shellSplit } from './lib/index.js'
 
 /** @type {Record<string, string>} */
 const cmds = commands
@@ -33,7 +33,7 @@ if (!commandExists) {
 }
 
 /** @type {string[]} */
-let [cmd, ...argv] = cmds[cmdName].split(' ')
+const [cmd, ...argv] = shellSplit(cmds[cmdName])
 
 if (cmdName === 'gc') {
   if (!pArgv[0]) {
@@ -43,6 +43,4 @@ if (cmdName === 'gc') {
   pArgv[0] = `'${pArgv[0]}'`
 }
 
-argv = [...argv, ...pArgv]
-
-runChildProcess(cmd, argv)
+runChildProcess(cmd, [...argv, ...pArgv])
