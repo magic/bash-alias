@@ -128,38 +128,38 @@ bump required node version to 14.2.0
 - bump required node version to 14.15.4
 - update dependencies
 
-##### 0.0.7
+#### 0.0.7
 
 gcdocs: "git add docs" before comitting
 
-##### 0.0.8
+#### 0.0.8
 
 - update dependencies
 - add nr -> npm run, but do not alias it yet -.-
 
-##### 0.0.9
+#### 0.0.9
 
 actually add the nr bin alias to package.json
 
-##### 0.0.10
+#### 0.0.10
 
 update dependencies
 
-##### 0.0.11
+#### 0.0.11
 
 - rename package in readme header
 - update dev dependencies
 
-##### 0.0.12
+#### 0.0.12
 
 - add gcdist command, add nr command
 
-##### 0.0.13
+#### 0.0.13
 
 - update changelog
 - update devDependencies
 
-##### 0.0.14
+#### 0.0.14
 
 - shell mode: escapeShellArg for safe argument quoting
 - JSDoc type annotations, tsconfig for declaration emit
@@ -168,7 +168,7 @@ update dependencies
 - remove gt command
 - bump @magic/* deps, add build/check scripts, allowScripts
 
-##### 0.0.15
+#### 0.0.15
 
 - fix bin routing
 - fix script execution
