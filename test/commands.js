@@ -55,7 +55,7 @@ const expectedCommands = {
   gcdist: "git commit -m 'dist: update' dist",
   gcdocs: "git add ./docs && git commit -m 'docs: update'",
   gclog:
-    'sh -c \'git add ./README.md && [ -f CHANGELOG.md ] && git add CHANGELOG.md && git commit -m "readme: update changelog" ./README.md CHANGELOG.md\'',
+    'sh -c \'git add ./README.md && { [ -f CHANGELOG.md ] && git add CHANGELOG.md || true; } && git commit -m "readme: update changelog" ./README.md $([ -f CHANGELOG.md ] && echo CHANGELOG.md)\'',
   gcread: "git commit -m 'readme: update' ./README.md",
 
   // node
