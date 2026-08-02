@@ -167,3 +167,9 @@ update dependencies
 - rewrite argument parsing (argv[2] for command, argv.slice(3) for args)
 - remove gt command
 - bump @magic/* deps, add build/check scripts, allowScripts
+
+##### 0.0.15
+
+- fix bin routing
+- fix script execution
+- bin.js: remove '' around git commit message
