@@ -173,3 +173,8 @@ update dependencies
 - fix bin routing
 - fix script execution
 - bin.js: remove '' around git commit message
+
+#### 0.0.16
+
+- fix: bin.js gc now actually removes quotes around git commit messages
+- update dependencies
