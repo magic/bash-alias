@@ -40,7 +40,7 @@ if (cmdName === 'gc') {
     console.log(`${cmdName} needs at least one argument.`)
     process.exit(1)
   }
-  pArgv[0] = `'${pArgv[0]}'`
+  pArgv[0] = pArgv[0].replace(/^'|'$/g, '')
 }
 
 runChildProcess(cmd, [...argv, ...pArgv])
