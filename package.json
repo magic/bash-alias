@@ -89,11 +89,11 @@
     "@magic-modules/no-spy": "0.0.9",
     "@magic-modules/pre": "0.0.12",
     "@magic-themes/docs": "0.0.15",
-    "@magic/core": "0.0.160",
-    "@magic/format": "0.0.75",
-    "@magic/test": "0.3.27",
-    "@types/node": "26.1.2",
-    "typescript": "npm:@typescript/typescript6"
+    "@magic/core": "0.0.166",
+    "@magic/format": "0.0.90",
+    "@magic/test": "0.3.77",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
   },
   "files": [
     "src"
@@ -111,7 +111,6 @@
     }
   ],
   "allowScripts": {
-    "@swc/core@1.15.46": true,
-    "canvas@3.2.3": true
+    "@swc/core@1.16.22": true
   }
 }
