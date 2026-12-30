@@ -20,7 +20,7 @@ export declare const gcbump = "git commit -m 'version: bump' ./package.json ./pa
 export declare const gcdeps = "git commit -m 'deps: update' ./package.json ./package-lock.json"
 export declare const gcdevdeps =
   "git commit -m 'devdeps: update' ./package.json ./package-lock.json"
-export declare const gcdocs = "git add ./docs && git commit -m 'docs: update'"
+export declare const gcdocs = "git commit -m 'docs: update' ./docs"
 export declare const gclog =
   'sh -c \'git add ./README.md && { [ -f CHANGELOG.md ] && git add CHANGELOG.md || true; } && git commit -m "readme: update changelog" ./README.md $([ -f CHANGELOG.md ] && echo CHANGELOG.md)\''
 export declare const gcread = "git commit -m 'readme: update' ./README.md"

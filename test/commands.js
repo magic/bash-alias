@@ -53,7 +53,7 @@ const expectedCommands = {
   gcdeps: "git commit -m 'deps: update' ./package.json ./package-lock.json",
   gcdevdeps: "git commit -m 'devdeps: update' ./package.json ./package-lock.json",
   gcdist: "git commit -m 'dist: update' dist",
-  gcdocs: "git add ./docs && git commit -m 'docs: update'",
+  gcdocs: "git commit -m 'docs: update' ./docs",
   gclog:
     'sh -c \'git add ./README.md && { [ -f CHANGELOG.md ] && git add CHANGELOG.md || true; } && git commit -m "readme: update changelog" ./README.md $([ -f CHANGELOG.md ] && echo CHANGELOG.md)\'',
   gcread: "git commit -m 'readme: update' ./README.md",
