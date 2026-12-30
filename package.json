@@ -1,6 +1,6 @@
 {
   "name": "@magic/bash-alias",
-  "version": "0.0.16",
+  "version": "0.0.17",
   "description": "various bash aliases for node, git, rust, and @magic. !pollutes bash namespace!",
   "keywords": [
     "alias",
