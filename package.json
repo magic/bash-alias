@@ -1,22 +1,51 @@
 {
   "name": "@magic/bash-alias",
   "version": "0.0.16",
-  "author": "Wizards & Witches",
   "description": "various bash aliases for node, git, rust, and @magic. !pollutes bash namespace!",
-  "license": "AGPL-3.0",
+  "keywords": [
+    "alias",
+    "bash",
+    "magic",
+    "shortcuts"
+  ],
   "homepage": "https://magic.github.io/bash-alias",
-  "main": "src/index.mjs",
-  "type": "module",
+  "bugs": {
+    "url": "https://github.com/magic/bash-alias/issues"
+  },
+  "license": "AGPL-3.0",
+  "author": "Wizards & Witches",
+  "contributors": [
+    {
+      "name": "jascha ehrenreich",
+      "github": "jaeh"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/magic/bash-alias.git"
+  },
   "bin": {
-    "l": "src/bin.js",
-    "la": "src/bin.js",
-    "ll": "src/bin.js",
+    "cb": "src/bin.js",
+    "cch": "src/bin.js",
+    "cf": "src/bin.js",
+    "ci": "src/bin.js",
+    "cr": "src/bin.js",
+    "ct": "src/bin.js",
+    "cw": "src/bin.js",
+    "cwr": "src/bin.js",
     "ga": "src/bin.js",
     "gaa": "src/bin.js",
     "gb": "src/bin.js",
     "gbb": "src/bin.js",
     "gc": "src/bin.js",
     "gca": "src/bin.js",
+    "gcbump": "src/bin.js",
+    "gcdeps": "src/bin.js",
+    "gcdevdeps": "src/bin.js",
+    "gcdist": "src/bin.js",
+    "gcdocs": "src/bin.js",
+    "gclog": "src/bin.js",
+    "gcread": "src/bin.js",
     "gd": "src/bin.js",
     "gl": "src/bin.js",
     "gp": "src/bin.js",
@@ -26,13 +55,15 @@
     "gra": "src/bin.js",
     "grr": "src/bin.js",
     "gs": "src/bin.js",
-    "gcbump": "src/bin.js",
-    "gcdeps": "src/bin.js",
-    "gcdevdeps": "src/bin.js",
-    "gcdist": "src/bin.js",
-    "gcdocs": "src/bin.js",
-    "gclog": "src/bin.js",
-    "gcread": "src/bin.js",
+    "l": "src/bin.js",
+    "la": "src/bin.js",
+    "ll": "src/bin.js",
+    "m": "src/bin.js",
+    "mb": "src/bin.js",
+    "mc": "src/bin.js",
+    "md": "src/bin.js",
+    "mp": "src/bin.js",
+    "ms": "src/bin.js",
     "nb": "src/bin.js",
     "nd": "src/bin.js",
     "nf": "src/bin.js",
@@ -41,22 +72,13 @@
     "nr": "src/bin.js",
     "ns": "src/bin.js",
     "nt": "src/bin.js",
-    "nu": "src/bin.js",
-    "m": "src/bin.js",
-    "mb": "src/bin.js",
-    "mc": "src/bin.js",
-    "md": "src/bin.js",
-    "mp": "src/bin.js",
-    "ms": "src/bin.js",
-    "cb": "src/bin.js",
-    "cch": "src/bin.js",
-    "cf": "src/bin.js",
-    "ci": "src/bin.js",
-    "cr": "src/bin.js",
-    "ct": "src/bin.js",
-    "cw": "src/bin.js",
-    "cwr": "src/bin.js"
+    "nu": "src/bin.js"
   },
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "main": "src/index.mjs",
   "scripts": {
     "start": "t -p",
     "test": "t --exclude docs example config.js",
@@ -72,17 +94,6 @@
     "check": "npm run tsc",
     "tsc": "tsc --noEmit"
   },
-  "engine": {
-    "node": ">=14.15.4"
-  },
-  "engineStrict": true,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/magic/bash-alias.git"
-  },
-  "bugs": {
-    "url": "https://github.com/magic/bash-alias/issues"
-  },
   "devDependencies": {
     "@magic-modules/git-badges": "0.0.12",
     "@magic-modules/light-switch": "0.0.12",
@@ -95,22 +106,11 @@
     "@types/node": "26.6.12",
     "typescript": "7.1.2"
   },
-  "files": [
-    "src"
-  ],
-  "keywords": [
-    "magic",
-    "bash",
-    "alias",
-    "shortcuts"
-  ],
-  "contributors": [
-    {
-      "name": "jascha ehrenreich",
-      "github": "jaeh"
-    }
-  ],
+  "engineStrict": true,
   "allowScripts": {
     "@swc/core@1.16.22": true
+  },
+  "engine": {
+    "node": ">=14.15.4"
   }
 }
