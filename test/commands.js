@@ -42,7 +42,7 @@ const expectedCommands = {
   gl: 'git -c color.ui=always log',
   gp: 'git push',
   gps: 'git push --set-upstream',
-  gpt: 'git push && git push --tags',
+  gpt: 'git push origin HEAD --tags',
   gr: 'git remote -v',
   gra: 'git remote add',
   grr: 'git remote remove',
