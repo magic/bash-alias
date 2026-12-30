@@ -10,7 +10,7 @@ _fortunately, the rest of the linux ecosystem seems to be smart enough not to do
 
 ## known name clashes:
 
-- gs = ghostscript (https://en.wikipedia.org/wiki/Ghostscript).
+- gs = ghostscript: en.wikipedia.org/wiki/Ghostscript.
 - ll, la, l: exist on some operating systems. should be no change in behaviour though.
 
 ### install
