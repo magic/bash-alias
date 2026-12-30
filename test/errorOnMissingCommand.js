@@ -1,5 +1,5 @@
-import { errorOnMissingCommand } from '../src/lib/errorOnMissingCommand.js'
 import * as commands from '../src/commands.js'
+import { errorOnMissingCommand } from '../src/lib/errorOnMissingCommand.js'
 
 export default [
   {

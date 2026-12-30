@@ -60,8 +60,8 @@ export default [
   },
   {
     info: 'gc with arg quotes first arg',
-    fn: tryCatch(runBin, ['gc', '-m', 'test']),
-    expect: t => is.num(t.code) && !is.empty(t.stdout),
+    fn: tryCatch(runBin, ['gc', '-m', 'no-such-path-xyz']),
+    expect: t => is.num(t.code) && t.stderr.includes('did not match any file'),
   },
 
   // --- npm run ---

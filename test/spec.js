@@ -1,4 +1,5 @@
 import { is } from '@magic/test'
+
 import * as lib from '../src/lib/index.js'
 
 export default [

@@ -1,4 +1,5 @@
 import path from 'node:path'
+
 import { runChildProcess } from '../../src/lib/index.js'
 
 /**
