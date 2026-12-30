@@ -178,3 +178,8 @@ update dependencies
 
 - fix: bin.js gc now actually removes quotes around git commit messages
 - update dependencies
+
+#### 0.0.17
+
+- gpt now runs `git push origin HEAD --tags`
+- gcdocs fixed
